@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css?family=Playfair+Display:400,700,900|Droid+Serif:400,700");
+
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #2f2f2f;
+  --color-paper: #f9f7f1;
+  --color-gold: #d4af37;
+
+  --font-serif: "Droid Serif", serif;
+  --font-display: "Playfair Display", serif;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-serif;
+  }
+
+  header {
+    @apply font-display font-black uppercase;
+  }
+
+  ::selection {
+    @apply bg-gold text-ink;
+  }
+}
+
+@layer components {
+  .newspaper-title {
+    @apply text-6xl md:text-7xl lg:text-8xl tracking-wide text-center;
+  }
+
+  .newspaper-subhead {
+    @apply border-y-2 border-ink py-3 uppercase text-center;
+  }
+
+  .news-card {
+    @apply border rounded border-ink p-4 mb-6 break-inside-avoid bg-paper;
+  }
+
+  .news-grid {
+    @apply columns-1 md:columns-2 lg:columns-3 gap-6;
+  }
+
+  .nav-link {
+    @apply uppercase tracking-wide hover:text-gold transition-colors;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-white px-4 py-2 rounded hover:opacity-90;
+  }
+}
