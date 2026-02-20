@@ -2,12 +2,12 @@
   <div class="container mx-auto px-4 py-8 max-w-md">
     <h1 class="text-3xl font-bold uppercase text-center mb-6">Iniciar Sesión</h1>
     <form @submit.prevent="handleLogin" class="space-y-4 flex flex-col items-center">
-      <div class="w-120">
+      <div class="w-full sm:w-64 md:w-100">
         <label for="email" class="block text-sm font-medium text-ink mb-1">Correo electrónico</label>
         <input id="email" v-model="email" type="email" class="w-full px-4 py-2 rounded" :class="{ 'border-red-500': errors.email }" />
         <p v-if="errors.email" class="text-red-500 text-xs mt-1">{{ errors.email }}</p>
       </div>
-      <div class="w-120">
+      <div class="w-full sm:w-64 md:w-100">
         <label for="password" class="block text-sm font-medium text-ink mb-1">Contraseña</label>
         <input id="password" v-model="password" type="password" class="w-full px-4 py-2 rounded" :class="{ 'border-red-500': errors.password }" />
         <p v-if="errors.password" class="text-red-500 text-xs mt-1">{{ errors.password }}</p>

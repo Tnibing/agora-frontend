@@ -11,7 +11,7 @@
           :key="noticia.id"
           :title="noticia.title"
           :author="`por ${noticia.user.name}`"
-          :content="noticia.content"
+          :content="noticia.description"
           :image-src="noticia.descriptionImage"
           :image-alt="`Imagen de ${noticia.title}`"
           :link="`/noticia-detalle/${noticia.id}`"
