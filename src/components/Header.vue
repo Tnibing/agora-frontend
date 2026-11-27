@@ -37,8 +37,8 @@ const today = ref(new Date().toLocaleDateString('es-ES', {
   year: 'numeric'
 }))
 
-function logout() {
-  authStore.logout()
+async function logout() {
+  await authStore.logout()
   router.push('/')
 }
 </script>

@@ -1,6 +1,9 @@
-// src/stores/auth.js (actualizado con import de api)
+// src/stores/auth.js
 import { defineStore } from 'pinia'
 import api from '@/services/api.js'
+
+const TOKEN_KEY = 'authToken'
+const USER_KEY = 'authUser'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -9,28 +12,54 @@ export const useAuthStore = defineStore('auth', {
   }),
   getters: {
     isLoggedIn: (state) => !!state.token,
-    userName: (state) => state.user ? state.user.name : ''
+    userName: (state) => (state.user ? state.user.name : ''),
+    userId: (state) => (state.user ? state.user.id : null)
   },
   actions: {
+    setSession(user, token) {
+      this.user = user
+      this.token = token
+      localStorage.setItem(TOKEN_KEY, token)
+      localStorage.setItem(USER_KEY, JSON.stringify(user))
+    },
+    setUser(user) {
+      this.user = user
+      localStorage.setItem(USER_KEY, JSON.stringify(user))
+    },
     async login(credentials) {
       const response = await api.post('/login', credentials)
-      this.user = response.data.user
-      this.token = response.data.token
-      localStorage.setItem('authToken', this.token)
-      localStorage.setItem('authUser', JSON.stringify(this.user))
+      this.setSession(response.data.user, response.data.token)
     },
-    logout() {
+    async register(data) {
+      const response = await api.post('/user', data)
+      this.setSession(response.data.user, response.data.token)
+    },
+    async logout() {
+      // Revoke the token on the server too; forget it locally even if that fails.
+      if (this.token) {
+        try {
+          await api.post('/logout')
+        } catch {
+          // token already expired or server unreachable: nothing else to do
+        }
+      }
+      this.clearSession()
+    },
+    clearSession() {
       this.user = null
       this.token = null
-      localStorage.removeItem('authToken')
-      localStorage.removeItem('authUser')
+      localStorage.removeItem(TOKEN_KEY)
+      localStorage.removeItem(USER_KEY)
     },
     loadFromStorage() {
-      const token = localStorage.getItem('authToken')
-      const user = localStorage.getItem('authUser')
-      if (token && user) {
+      const token = localStorage.getItem(TOKEN_KEY)
+      const user = localStorage.getItem(USER_KEY)
+      if (!token || !user) return
+      try {
         this.token = token
         this.user = JSON.parse(user)
+      } catch {
+        this.clearSession()
       }
     }
   }

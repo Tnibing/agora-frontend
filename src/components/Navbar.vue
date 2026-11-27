@@ -3,9 +3,11 @@
     <div class="container mx-auto flex items-center justify-between px-4 py-4">
       <RouterLink to="/" class="text-paper font-bold text-xl">Ágora Noticias</RouterLink>
 
-      <button 
+      <button
         @click="isOpen = !isOpen"
         class="md:hidden text-paper focus:outline-none"
+        :aria-expanded="isOpen"
+        aria-label="Abrir menú de categorías"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
              viewBox="0 0 24 24" stroke="currentColor">
@@ -21,7 +23,7 @@
           <RouterLink to="/" class="nav-link text-paper hover:text-gold" active-class="border-b-2 border-paper pb-1">Inicio</RouterLink>
         </li>
         <li v-for="tag in tags" :key="tag.name">
-          <RouterLink :to="`/${tag.name}`" class="nav-link text-paper hover:text-gold" active-class="border-b-2 border-paper pb-1">
+          <RouterLink :to="{ name: 'TagView', params: { slug: tag.name } }" class="nav-link text-paper hover:text-gold" active-class="border-b-2 border-paper pb-1">
             {{ tag.name }}
           </RouterLink>
         </li>
@@ -35,7 +37,7 @@
             <RouterLink to="/" class="nav-link text-paper hover:text-gold" @click="isOpen = false">Inicio</RouterLink>
           </li>
           <li v-for="tag in tags" :key="tag.name">
-            <RouterLink :to="`/${tag.name}`" class="nav-link text-paper hover:text-gold" @click="isOpen = false">
+            <RouterLink :to="{ name: 'TagView', params: { slug: tag.name } }" class="nav-link text-paper hover:text-gold" @click="isOpen = false">
               {{ tag.name }}
             </RouterLink>
           </li>
@@ -51,18 +53,15 @@ import { RouterLink } from 'vue-router'
 import api from '@/services/api.js'
 
 const tags = ref([])
-const loading = ref(true)
-const error = ref(null)
 const isOpen = ref(false)
 
 onMounted(async () => {
   try {
     const response = await api.get('/tags')
     tags.value = response.data.tags
-  } catch (err) {
-    error.value = err.message || 'Error al cargar tags'
-  } finally {
-    loading.value = false
+  } catch {
+    // Without categories the bar still shows "Inicio".
+    tags.value = []
   }
 })
 </script>

@@ -2,18 +2,14 @@
   <div class="container mx-auto px-4 py-8">
     <h1 class="text-4xl font-bold uppercase text-center mb-8">Política de Cookies</h1>
     <div class="prose max-w-none text-justify space-y-4">
-      <p>En Ágora Noticias, priorizamos la privacidad de nuestros usuarios. No almacenamos cookies de terceros ni recopilamos datos personales a través de cookies con fines publicitarios o de seguimiento.</p>
-      <p>Las únicas cookies utilizadas en nuestro sitio web son las cookies técnicas necesarias para su correcto funcionamiento. Estas cookies son proporcionadas por el framework Laravel y se utilizan principalmente para:</p>
-      <ul class="list-disc pl-6 space-y-2">
-        <li>Mantener sesiones de usuario (por ejemplo, para autenticación si es aplicable).</li>
-        <li>Gestionar preferencias básicas del sitio, como el estado de la interfaz.</li>
-        <li>Asegurar la seguridad y el rendimiento del sitio web.</li>
-      </ul>
-      <p>Estas cookies técnicas no recopilan información personal identificable y son esenciales para que el sitio funcione correctamente. No requieren consentimiento previo según la normativa vigente, ya que son estrictamente necesarias.</p>
-      <p>Si tienes alguna pregunta sobre nuestra política de cookies, puedes contactarnos a través de nuestro formulario de contacto.</p>
+      <p>La web pública de Ágora Noticias <strong>no utiliza cookies</strong>, ni propias ni de terceros, con fines publicitarios, analíticos o de seguimiento.</p>
+      <p>Para mantener tu sesión iniciada, el navegador guarda en su almacenamiento local (<em>localStorage</em>) un identificador de sesión y tus datos básicos de perfil. Es un almacenamiento técnico, estrictamente necesario para el servicio que solicitas al iniciar sesión, por lo que no requiere consentimiento (art. 22.2 LSSI-CE). Se borra al cerrar sesión y deja de ser válido a los 7 días.</p>
+      <p>El panel de administración, usado solo por el equipo editorial, utiliza cookies técnicas de sesión y de seguridad (protección CSRF) que también son estrictamente necesarias.</p>
+      <p>Las tipografías se cargan desde Google Fonts; Google no instala cookies por ello, pero recibe tu dirección IP (ver la <RouterLink to="/politica-de-privacidad" class="underline">política de privacidad</RouterLink>).</p>
     </div>
   </div>
 </template>
 
 <script setup>
+import { RouterLink } from 'vue-router'
 </script>
