@@ -1,7 +1,7 @@
 <template>
   <div class="container mx-auto px-4 py-8">
     <h1 class="text-4xl font-bold uppercase text-center mb-8">Política de Privacidad</h1>
-    <div class="prose max-w-none text-justify space-y-4">
+    <div class="prose max-w-none text-left md:text-justify space-y-4">
       <p>Ágora Noticias es un sitio sin ánimo de lucro: no tiene publicidad ni actividad económica. Esta política explica qué datos personales trata, para qué y cuáles son tus derechos, conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
 
       <h2 class="text-2xl font-bold">Responsable del tratamiento</h2>

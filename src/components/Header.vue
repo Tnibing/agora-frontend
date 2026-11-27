@@ -3,16 +3,16 @@
     <div class="mb-3">
       <header class="newspaper-title">Ágora Noticias</header>
     </div>
-    <div class="newspaper-subhead flex items-center justify-between px-4">
+    <div class="newspaper-subhead flex flex-col sm:flex-row items-center justify-between gap-2 px-4">
       <span>Valencia, {{ today }}</span>
       <template v-if="isLoggedIn">
-        <div class="flex items-center space-x-4">
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <RouterLink to="/perfil" class="nav-link hover:text-gold">Bienvenido, {{ userName }}</RouterLink>
           <button @click="logout" class="nav-link hover:text-gold">Cerrar sesión</button>
         </div>
       </template>
       <template v-else>
-        <div class="flex space-x-4">
+        <div class="flex flex-wrap justify-center gap-x-4 gap-y-1">
           <RouterLink to="/iniciar-sesion" class="nav-link hover:text-gold">Iniciar sesión</RouterLink>
           <RouterLink to="/crear-cuenta" class="nav-link hover:text-gold">Crear cuenta</RouterLink>
         </div>

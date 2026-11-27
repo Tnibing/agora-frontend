@@ -1,7 +1,7 @@
 <template>
   <div class="container mx-auto px-4 py-8">
     <h1 class="text-4xl font-bold uppercase text-center mb-8">Términos de Uso</h1>
-    <div class="prose max-w-none text-justify space-y-4">
+    <div class="prose max-w-none text-left md:text-justify space-y-4">
       <p>Bienvenido a Ágora Noticias. Al acceder y utilizar nuestro sitio web, aceptas cumplir con los siguientes términos de uso. Si no estás de acuerdo con estos términos, por favor, no uses el sitio.</p>
       <p><strong>Aceptación de los términos:</strong> El uso de Ágora Noticias implica la aceptación plena de estos términos, así como de nuestra política de privacidad y política de cookies. Nos reservamos el derecho a modificar estos términos en cualquier momento, y las actualizaciones serán publicadas en esta página.</p>
       <p><strong>Conducta del usuario:</strong> Como usuario, te comprometes a utilizar el sitio de manera responsable y legal. No está permitido:</p>

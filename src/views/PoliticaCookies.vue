@@ -1,7 +1,7 @@
 <template>
   <div class="container mx-auto px-4 py-8">
     <h1 class="text-4xl font-bold uppercase text-center mb-8">Política de Cookies</h1>
-    <div class="prose max-w-none text-justify space-y-4">
+    <div class="prose max-w-none text-left md:text-justify space-y-4">
       <p>La web pública de Ágora Noticias <strong>no utiliza cookies</strong>, ni propias ni de terceros, con fines publicitarios, analíticos o de seguimiento.</p>
       <p>Para mantener tu sesión iniciada, el navegador guarda en su almacenamiento local (<em>localStorage</em>) un identificador de sesión y tus datos básicos de perfil. Es un almacenamiento técnico, estrictamente necesario para el servicio que solicitas al iniciar sesión, por lo que no requiere consentimiento (art. 22.2 LSSI-CE). Se borra al cerrar sesión y deja de ser válido a los 7 días.</p>
       <p>El panel de administración, usado solo por el equipo editorial, utiliza cookies técnicas de sesión y de seguridad (protección CSRF) que también son estrictamente necesarias.</p>

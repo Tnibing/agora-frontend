@@ -24,7 +24,7 @@
       </div>
       <img v-if="noticia.mainImage" :src="noticia.mainImage" :alt="`Imagen principal de ${noticia.title}`" class="w-full h-auto rounded mb-6" />
       <!-- The API sanitizes this HTML (no scripts or event handlers). -->
-      <div class="prose max-w-none text-justify mb-8" v-html="noticia.content"></div>
+      <div class="prose max-w-none text-left md:text-justify mb-8" v-html="noticia.content"></div>
 
       <h2 class="text-2xl font-bold mb-4">Comentarios</h2>
       <p v-if="actionError" class="text-red-500 text-sm mb-4">{{ actionError }}</p>
