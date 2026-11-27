@@ -50,6 +50,75 @@
     @apply uppercase tracking-wide hover:text-gold transition-colors;
   }
 
+  /* Article text written with the admin editor (CKEditor): headings, bold,
+     italic, links, quotes, lists, tables and videos. */
+  .rich-text {
+    @apply leading-relaxed break-words;
+  }
+  .rich-text > * + * {
+    @apply mt-4;
+  }
+  .rich-text h2 {
+    @apply text-2xl font-bold mt-8 text-left;
+  }
+  .rich-text h3 {
+    @apply text-xl font-bold mt-6 text-left;
+  }
+  .rich-text h4 {
+    @apply text-lg font-bold mt-5 text-left;
+  }
+  .rich-text strong,
+  .rich-text b {
+    @apply font-bold;
+  }
+  .rich-text i,
+  .rich-text em {
+    @apply italic;
+  }
+  .rich-text a {
+    @apply underline underline-offset-2 hover:text-gold;
+  }
+  .rich-text blockquote {
+    @apply border-l-4 border-gold pl-4 italic text-gray-700;
+  }
+  .rich-text ul {
+    @apply list-disc pl-6 text-left;
+  }
+  .rich-text ol {
+    @apply list-decimal pl-6 text-left;
+  }
+  .rich-text ul ul {
+    @apply list-[circle] mt-1;
+  }
+  .rich-text ol ol,
+  .rich-text ul ol,
+  .rich-text ol ul {
+    @apply mt-1;
+  }
+  .rich-text li + li {
+    @apply mt-1;
+  }
+  /* Wide tables scroll sideways on phones instead of breaking the page. */
+  .rich-text figure:has(table) {
+    @apply overflow-x-auto;
+  }
+  .rich-text table {
+    @apply w-full border-collapse text-left;
+  }
+  .rich-text th,
+  .rich-text td {
+    @apply border border-ink px-3 py-2 align-top;
+  }
+  .rich-text th {
+    @apply font-bold bg-ink/5;
+  }
+  .rich-text .video-embed {
+    @apply relative w-full aspect-video;
+  }
+  .rich-text .video-embed iframe {
+    @apply absolute inset-0 w-full h-full rounded;
+  }
+
   .btn-gold {
     @apply bg-gold text-white px-4 py-2 rounded hover:opacity-90;
   }

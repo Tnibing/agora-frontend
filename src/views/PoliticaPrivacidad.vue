@@ -23,7 +23,7 @@
       <p>No vendemos ni cedemos tus datos a terceros con fines comerciales ni publicitarios, y no tomamos decisiones automatizadas sobre ti.</p>
 
       <h2 class="text-2xl font-bold">Proveedores</h2>
-      <p>Los datos se almacenan en el servidor donde está alojado el sitio. Las tipografías de la web se cargan desde Google Fonts, por lo que tu navegador envía tu dirección IP a Google al visitar el sitio.</p>
+      <p>Los datos se almacenan en el servidor donde está alojado el sitio. Las tipografías de la web se cargan desde Google Fonts, por lo que tu navegador envía tu dirección IP a Google al visitar el sitio. Los vídeos incrustados en algunas noticias se cargan desde YouTube o Vimeo, que reciben igualmente tu dirección IP.</p>
 
       <h2 class="text-2xl font-bold">Cuánto tiempo los conservamos</h2>
       <p>Mientras tengas la cuenta. Puedes solicitar su eliminación desde tu <RouterLink to="/perfil" class="underline">perfil</RouterLink>: al procesarla se borran tu cuenta, tus comentarios y tu imagen de perfil. Si eras autor de noticias, estas se conservan y aparecen como autor «Borrado».</p>

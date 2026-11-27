@@ -21,7 +21,7 @@
       <img :src="imageSrc" :alt="imageAlt" class="w-full h-auto rounded" />
       <figcaption v-if="caption" class="text-sm text-center mt-2 italic">{{ caption }}</figcaption>
     </figure>
-    <div class="card-body space-y-4" v-html="content"></div>
+    <div class="card-body rich-text" v-html="content"></div>
   </div>
 </template>
 

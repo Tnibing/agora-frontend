@@ -24,7 +24,7 @@
       </div>
       <img v-if="noticia.mainImage" :src="noticia.mainImage" :alt="`Imagen principal de ${noticia.title}`" class="w-full h-auto rounded mb-6" />
       <!-- The API sanitizes this HTML (no scripts or event handlers). -->
-      <div class="prose max-w-none text-left md:text-justify mb-8" v-html="noticia.content"></div>
+      <div ref="contentEl" class="rich-text text-left md:text-justify mb-8" v-html="noticia.content"></div>
 
       <h2 class="text-2xl font-bold mb-4">Comentarios</h2>
       <p v-if="actionError" class="text-red-500 text-sm mb-4">{{ actionError }}</p>
@@ -85,12 +85,13 @@
 </template>
 
 <script setup>
-import { ref, watch, computed } from 'vue'
+import { ref, watch, computed, nextTick } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import api, { apiErrorMessage } from '@/services/api.js'
 import CommentBody from '@/components/CommentBody.vue'
 import { authorName, formatDate } from '@/utils/format.js'
+import { renderEmbeds } from '@/utils/embeds.js'
 
 const authStore = useAuthStore()
 const isLoggedIn = computed(() => authStore.isLoggedIn)
@@ -212,6 +213,10 @@ async function removeComment(comment) {
     busy.value = false
   }
 }
+
+// Turn editor videos (<oembed>) into players once the article text is in the page.
+const contentEl = ref(null)
+watch(() => noticia.value?.content, () => nextTick(() => renderEmbeds(contentEl.value)), { flush: 'post' })
 
 // Runs once on load and again when navigating between articles.
 watch(() => route.params.id, (id) => {
